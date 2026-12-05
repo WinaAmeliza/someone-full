@@ -1,0 +1,1577 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>someOne — Ruang Curhat &amp; Deep Talk Anonim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf1ed; --bg2:#f3e2dc; --surface:#fffaf7; --surface2:#f9ece7;
+  --ink:#2e1518; --ink2:#5e3d40; --muted:#8c6f6f;
+  --line:#e3c8c0; --line2:#eedbd5;
+  --brand:#7b1e26; --brand2:#5e1219; --brand-soft:#f6ddd8;
+  --amber:#b7791f; --amber-soft:#f9e9c9; --amber-ink:#7a4a08;
+  --rose:#b4232a; --rose-soft:#fbe0dc;
+  --ok:#2f7a4a; --ok-soft:#ddefe2;
+  --shadow:0 10px 30px rgba(94,18,25,.10);
+  --r-lg:20px; --r-md:14px; --r-sm:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#180d0f; --bg2:#120809; --surface:#241416; --surface2:#2d1a1d;
+    --ink:#fbecea; --ink2:#dcbcb9; --muted:#a98a88;
+    --line:#4d2c30; --line2:#3d2226;
+    --brand:#d96a72; --brand2:#e89ba0; --brand-soft:#3d1e22;
+    --amber:#e8b15a; --amber-soft:#3d2c12; --amber-ink:#f5cd84;
+    --rose:#f08a80; --rose-soft:#3d1c1a;
+    --ok:#6fc48f; --ok-soft:#1e3325;
+    --shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;background:var(--bg)}
+h1,h2,h3{font-family:"Lora",serif;line-height:1.2;margin:0}
+button,input,textarea,select{font:inherit}
+button,[role="button"]{min-height:44px}
+a{color:var(--brand)}
+
+/* ===== App shell: layout web biasa, lebar penuh ===== */
+.stage{min-height:100dvh}
+.phone{position:relative;width:100%;max-width:1120px;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;min-height:100dvh}
+
+/* App header */
+.appbar{display:none;align-items:center;gap:10px;padding:18px 24px 14px;background:var(--bg);border-bottom:1px solid var(--line2);order:0}
+.appbar.show{display:flex}
+.appbar .logo{font-family:"Lora",serif;font-weight:700;font-size:22px;letter-spacing:-.02em}
+.appbar .logo em{font-style:normal;color:var(--brand)}
+.token-pill{margin-left:auto;display:flex;align-items:center;gap:7px;background:var(--surface);border:1.5px solid var(--amber);color:var(--amber-ink);font-weight:800;font-size:12.5px;padding:6px 11px;border-radius:999px}
+.token-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+
+/* Views — halaman web biasa, mengalir mengikuti panjang konten */
+.screen{flex:1;display:none;flex-direction:column;width:100%;order:2}
+.screen.active{display:flex}
+.pad{padding:24px 24px 48px;width:100%;max-width:880px;margin:0 auto}
+.pad-room{padding:0;display:flex;flex-direction:column;flex:1;min-height:0;width:100%;max-width:880px;margin:0 auto}
+@media(max-width:640px){.pad{padding:18px 16px 36px}.pad-room{max-width:none}}
+
+/* Navigasi web — menu horizontal di bawah header */
+.bottomnav{display:none;flex-wrap:wrap;gap:4px;background:var(--surface);border-bottom:1px solid var(--line2);padding:8px 16px;z-index:50;order:1;justify-content:center}
+.bottomnav.show{display:flex}
+.bottomnav button{background:transparent;border:0;cursor:pointer;color:var(--muted);font-size:14px;font-weight:700;display:flex;flex-direction:row;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;min-height:44px}
+.bottomnav button svg{width:20px;height:20px}
+.bottomnav button.active{color:var(--brand);background:var(--brand-soft)}
+.bottomnav button.active .nav-ic{background:transparent;padding:0}
+.nav-ic{display:grid;place-items:center;padding:0}
+
+/* Generic */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px}
+.card h2{font-size:20px}
+.card .sub{color:var(--ink2);font-size:13.5px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1.5px solid transparent;font-weight:800;cursor:pointer;padding:11px 20px;font-size:15px;text-decoration:none;min-height:48px}
+.btn-primary{background:var(--brand);color:#fff;width:100%;margin-top:18px}
+.btn-primary:hover{background:var(--brand2)}
+@media (prefers-color-scheme: dark){.btn-primary{color:#1f0d10}.btn-primary:hover{color:#1f0d10}}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-amber{background:var(--amber);color:#fff}
+.btn-danger{background:var(--rose);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-sm{min-height:40px;padding:7px 14px;font-size:13.5px;border-radius:10px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:10px}
+.err{display:none;background:var(--rose-soft);color:var(--rose);border-radius:var(--r-sm);padding:10px 13px;font-size:13.5px;font-weight:600;margin-top:14px}
+.err.show{display:block}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;padding:4px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand);text-transform:uppercase}
+.tag.amber{background:var(--amber-soft);color:var(--amber-ink)}
+.tag.rose{background:var(--rose-soft);color:var(--rose)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.sec-title{font-size:18px;margin:24px 0 12px}
+.empty{border:1.5px dashed var(--line);border-radius:var(--r-md);padding:20px;text-align:center;color:var(--muted);font-size:14px;background:var(--surface2)}
+
+/* Auth */
+.auth-hero{padding:40px 24px 4px;text-align:center}
+#view-auth .pad{max-width:560px}
+#view-onboard .ob-wrap{max-width:640px;margin:0 auto;width:100%}
+.auth-hero .mark{width:74px;height:74px;border-radius:24px;background:var(--brand);color:#fff;display:grid;place-items:center;margin:0 auto 16px;box-shadow:var(--shadow)}
+.auth-hero .logo-big{font-family:"Lora",serif;font-weight:700;font-size:34px;letter-spacing:-.02em}
+.auth-hero .logo-big em{font-style:normal;color:var(--brand)}
+.auth-hero p{color:var(--ink2);font-size:14.5px;max-width:34ch;margin:8px auto 0}
+.tabs{display:flex;background:var(--surface2);border:1px solid var(--line2);border-radius:999px;padding:4px;margin:16px 0 4px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:999px;font-weight:700;cursor:pointer;color:var(--ink2)}
+.tabs button.active{background:var(--brand);color:#fff}
+@media (prefers-color-scheme: dark){.tabs button.active{color:#1f0d10}}
+label.f{display:block;margin-top:14px}
+label.f>span:first-child{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+label.f input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);min-height:48px}
+label.f input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.alias-row{display:flex;gap:8px}
+.alias-row input{flex:1}
+
+/* Onboarding */
+.ob-wrap{padding:36px 26px 26px;display:flex;flex-direction:column;flex:1}
+.ob-ic{width:96px;height:96px;border-radius:32px;background:var(--brand-soft);display:grid;place-items:center;color:var(--brand);margin:26px auto 22px}
+.ob-wrap h1{font-size:26px;text-align:center}
+.ob-wrap .ob-text{color:var(--ink2);text-align:center;font-size:15px;margin:12px auto 0;max-width:32ch}
+.ob-dots{display:flex;gap:7px;justify-content:center;margin:26px 0}
+.ob-dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:all .3s}
+.ob-dots i.on{width:26px;background:var(--brand)}
+.ob-foot{margin-top:auto}
+
+/* Home */
+.greet{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.home-head h1{font-size:27px;margin-top:4px}
+.home-head p{color:var(--ink2);margin:6px 0 0;font-size:14.5px}
+.token-card{background:var(--brand2);color:#fbe9e7;border-radius:var(--r-lg);padding:22px;position:relative;overflow:hidden;margin-top:18px}
+@media (prefers-color-scheme: dark){.token-card{background:#2a0e12}}
+.token-card h2{color:#fff;font-size:18px}
+.token-big{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+.token-big .num{font-family:"Lora",serif;font-size:56px;font-weight:700;line-height:1;color:#fff}
+.token-big .of{font-size:15px;opacity:.85}
+.token-bar{height:10px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:12px;overflow:hidden}
+.token-bar i{display:block;height:100%;background:var(--amber);border-radius:99px;transition:width .5s}
+.token-card p{font-size:13px;opacity:.9;margin:10px 0 0}
+.token-card .btn{margin-top:14px}
+.sim-note{display:flex;gap:10px;background:var(--amber-soft);color:var(--amber-ink);border-radius:var(--r-md);padding:12px 14px;font-size:13px;font-weight:600;margin-top:14px}
+.role-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.role-opt{border:2px solid var(--line);background:var(--surface);border-radius:var(--r-md);padding:14px;cursor:pointer;text-align:left;width:100%}
+.role-opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.role-opt b{font-size:15px;display:block}
+.role-opt span{font-size:12.5px;color:var(--ink2)}
+.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
+.topic{border:2px solid var(--line);background:var(--surface);border-radius:var(--r-md);padding:13px 12px;cursor:pointer;text-align:left;width:100%}
+.topic.sel{border-color:var(--brand);background:var(--brand-soft)}
+.topic .tic{font-size:19px;display:block;margin-bottom:5px}
+.topic b{font-size:13.5px;display:block}
+.topic span{font-size:11.5px;color:var(--ink2)}
+.mode-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.mode-opt{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13.5px;cursor:pointer}
+.mode-opt.sel{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.step-row{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line2)}
+.step-row:last-child{border-bottom:0}
+.step-row .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-family:"Lora",serif;font-weight:700;display:grid;place-items:center}
+.step-row b{display:block;font-size:14.5px}
+.step-row p{font-size:13px;color:var(--ink2);margin:2px 0 0}
+
+/* Chat list */
+.session-item{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line2);border-radius:var(--r-md);padding:13px 15px;font-size:14px;width:100%;text-align:left;cursor:pointer;color:var(--ink)}
+.session-item .meta{flex:1;min-width:0}
+.session-item .meta b{display:block;font-size:15px}
+.session-item .meta span{font-size:12.5px;color:var(--muted)}
+.history-list{display:grid;gap:10px}
+.history-item{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line2);border-radius:var(--r-md);padding:13px 15px;font-size:14px;flex-wrap:wrap}
+.history-item .tag{margin-left:auto}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:"Lora",serif;font-size:20px;font-weight:700;flex:none}
+@media (prefers-color-scheme: dark){.avatar{color:#1f0d10}}
+
+/* Chat room */
+.room-head{display:flex;gap:12px;align-items:center;padding:16px 16px 12px;background:var(--surface);border-bottom:1px solid var(--line2)}
+.room-head .back{flex:none;width:40px;height:40px;min-height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.room-head .who{flex:1;min-width:0}
+.room-head .who b{font-size:16px;display:block}
+.online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:5px}
+.timer-chip{flex:none;background:var(--surface2);border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-family:"Lora",serif;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.timer-chip.warn{color:var(--rose);border-color:var(--rose)}
+.room-actions{display:flex;gap:8px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.room-actions .btn{flex:1;white-space:nowrap}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:11px;background:var(--surface2);min-height:0}
+.msg{max-width:80%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.msg small{display:block;font-size:11px;opacity:.65;margin-top:5px;font-weight:600}
+.msg.them{background:var(--surface);border:1px solid var(--line2);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--brand);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+@media (prefers-color-scheme: dark){.msg.me{color:#1f0d10}}
+.msg.sys{align-self:center;background:var(--amber-soft);color:var(--amber-ink);font-size:12.5px;font-weight:600;text-align:center;max-width:94%}
+.msg.blocked-note{align-self:center;background:var(--rose-soft);color:var(--rose);font-size:12.5px;font-weight:600;text-align:center;max-width:94%}
+.typing{align-self:flex-start;display:none;gap:5px;background:var(--surface);border:1px solid var(--line2);padding:12px 16px;border-radius:16px}
+.typing.show{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:ty 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,100%{opacity:.3}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.typing i{animation:none}.pulse::after{animation:none}}
+.mod-warn{display:none;margin:0 12px;background:var(--rose-soft);color:var(--rose);border-radius:var(--r-sm);padding:10px 13px;font-size:13px;font-weight:700}
+.mod-warn.show{display:block}
+.chat-input{border-top:1px solid var(--line2);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:9px;align-items:flex-end;background:var(--surface)}
+.chat-input textarea{flex:1;resize:none;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:48px;max-height:110px;background:var(--surface);color:var(--ink)}
+.chat-input textarea:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+.send-btn{flex:none;width:48px;height:48px;border-radius:12px;border:0;background:var(--brand);color:#fff;cursor:pointer;display:grid;place-items:center}
+.reveal-box{display:none;background:var(--ok-soft);border-radius:var(--r-md);padding:13px 15px;margin:12px 16px 0;font-size:13.5px}
+.reveal-box.show{display:block}
+
+/* Premium */
+.price-card{background:var(--brand2);color:#fbe9e7;border-radius:var(--r-lg);padding:26px;text-align:center}
+@media (prefers-color-scheme: dark){.price-card{background:#2a0e12}}
+.price-card .price{font-family:"Lora",serif;font-size:48px;font-weight:700;color:#fff;line-height:1.1}
+.price-card .price small{font-size:16px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;opacity:.85}
+.compare{width:100%;border-collapse:collapse;font-size:14px}
+.compare th,.compare td{padding:10px 8px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+.compare th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.compare td.c,.compare th.c{text-align:center}
+.swipe-card{border:2px solid var(--line);border-radius:var(--r-lg);padding:24px;text-align:center;background:var(--surface)}
+.swipe-card .avatar{width:72px;height:72px;font-size:30px;margin:0 auto 12px}
+.swipe-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.lock-note{background:var(--amber-soft);color:var(--amber-ink);border-radius:var(--r-md);padding:12px 14px;font-size:13.5px;font-weight:600;margin-top:14px}
+
+/* Profile */
+.prof-head{text-align:center;padding-top:10px}
+.prof-head .avatar{width:78px;height:78px;font-size:32px;margin:0 auto 10px}
+.menu-list{display:grid;gap:10px;margin-top:6px}
+.menu-item{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line2);border-radius:var(--r-md);padding:14px 15px;font-size:14.5px;font-weight:700;width:100%;text-align:left;cursor:pointer;color:var(--ink)}
+.menu-item span{flex:1}
+.menu-item .chev{color:var(--muted)}
+.member{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line2)}
+.member:last-child{border-bottom:0}
+.member .avatar{width:40px;height:40px;font-size:16px}
+.member b{display:block;font-size:14.5px}
+.member .nim{font-size:12px;color:var(--muted);font-weight:700}
+.member p{font-size:13px;color:var(--ink2);margin:2px 0 0}
+
+/* Moderator */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r-md);padding:15px}
+.stat .v{font-family:"Lora",serif;font-size:30px;font-weight:700}
+.stat .l{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.report-item{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r-md);padding:15px 17px;display:grid;gap:6px}
+.report-item .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.report-item p{margin:0;font-size:14px;color:var(--ink2)}
+.report-item .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.req-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.req-table th,.req-table td{padding:9px 6px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+.req-table th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+
+/* Overlays */
+.overlay{position:fixed;inset:0;background:rgba(26,8,10,.74);z-index:80;display:none;place-items:center;padding:18px}
+.overlay.show{display:grid}
+.modal{background:var(--surface);border-radius:var(--r-lg);max-width:360px;width:100%;padding:26px;box-shadow:var(--shadow);max-height:88%;overflow:auto}
+.modal h2{font-size:21px}
+.pulse{width:84px;height:84px;border-radius:50%;background:var(--brand-soft);display:grid;place-items:center;margin:6px auto 16px;position:relative;color:var(--brand)}
+.pulse::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid var(--brand);opacity:.35;animation:pl 1.6s infinite}
+@keyframes pl{0%{transform:scale(.8);opacity:.5}100%{transform:scale(1.15);opacity:0}}
+.center{text-align:center}
+.reason-list{display:grid;gap:9px;margin-top:14px}
+.reason{display:flex;gap:11px;align-items:center;border:2px solid var(--line);border-radius:var(--r-md);padding:12px 14px;cursor:pointer;font-size:14px;font-weight:600;min-height:48px}
+.reason input{width:19px;height:19px;accent-color:var(--brand)}
+.reason:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+
+/* Lebar desktop: manfaatkan ruang web yang lebih lega */
+@media(min-width:760px){
+  .topics{grid-template-columns:repeat(3,1fr)}
+  .stats{grid-template-columns:repeat(4,1fr)}
+}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;font-size:13.5px;z-index:120;transition:transform .35s;max-width:88%;text-align:center;box-shadow:var(--shadow);opacity:0;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="phone">
+
+<!-- App bar -->
+<div class="appbar" id="appHeader">
+  <span class="logo">some<em>One</em></span>
+  <div class="token-pill" id="tokenPill" title="Sisa token hari ini"><span class="dot"></span><span id="tokenPillText">Token: 2 / hari</span></div>
+</div>
+
+<!-- ============ AUTH ============ -->
+<section class="screen active" id="view-auth">
+  <div class="auth-hero">
+    <div class="mark"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z"/></svg></div>
+    <div class="logo-big">some<em>One</em></div>
+    <p>Ruang Curhat &amp; Deep Talk Anonim — bercerita tanpa nama, tanpa foto, tanpa penilaian.</p>
+  </div>
+  <div class="pad">
+    <div class="card">
+      <h2 id="authTitle">Buat akun anonimmu</h2>
+      <p class="sub">Email hanya dipakai untuk masuk. Yang tampil ke lawan bicara hanyalah nama panggilan anonim.</p>
+      <div class="tabs" role="tablist">
+        <button id="tabRegister" class="active" type="button">Daftar</button>
+        <button id="tabLogin" type="button">Masuk</button>
+      </div>
+      <form id="authForm" novalidate>
+        <label class="f"><span>Nama panggilan anonim</span>
+          <span class="alias-row">
+            <input id="aliasInput" type="text" autocomplete="off" maxlength="24" />
+            <button class="btn btn-ghost btn-sm" type="button" id="diceBtn" title="Acak nama panggilan">🎲 Acak</button>
+          </span>
+        </label>
+        <label class="f"><span>Email</span><input id="emailInput" type="email" placeholder="nama@email.com" autocomplete="email" /></label>
+        <label class="f"><span>Kata sandi</span><input id="passInput" type="password" placeholder="Minimal 6 karakter" autocomplete="current-password" /></label>
+        <div class="err" id="authErr"></div>
+        <button class="btn btn-primary" type="submit" id="authSubmit">Daftar &amp; Masuk</button>
+       
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ONBOARDING ============ -->
+<section class="screen" id="view-onboard">
+  <div class="ob-wrap">
+    <div class="ob-ic" id="obIcon"></div>
+    <h1 id="obTitle"></h1>
+    <p class="ob-text" id="obText"></p>
+    <div class="ob-dots" id="obDots"><i class="on"></i><i></i><i></i></div>
+    <div class="ob-foot">
+      <button class="btn btn-primary" id="obNext" type="button" style="margin-top:0">Lanjut</button>
+      <button class="btn btn-ghost" id="obSkip" type="button" style="width:100%;margin-top:10px;border:0">Lewati</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOME / BERANDA ============ -->
+<section class="screen" id="view-home">
+  <div class="pad">
+    <div class="home-head">
+      <div class="greet" id="greetText">Selamat malam</div>
+      <h1>Halo, <span id="helloAlias">Teman</span> 👋</h1>
+      <p>Apa yang ingin kamu ceritakan hari ini? Pilih peran dan topik, lalu kami carikan pendengarnya.</p>
+    </div>
+
+    <div class="token-card">
+      <h2>Token Sesi Hari Ini</h2>
+      <div class="token-big"><span class="num" id="tokenNum">2</span><span class="of" id="tokenOf">dari 2 token</span></div>
+      <div class="token-bar"><i id="tokenBar" style="width:100%"></i></div>
+      <p id="tokenDesc">1 token = 1 sesi deep talk selama <b>45 menit</b>. Token diperbarui menjadi 2 lagi besok pagi.</p>
+      <button class="btn btn-amber btn-sm" id="resetDayBtn" type="button">Perbarui Saldo Token</button>
+    </div>
+
+    <div class="sim-note"><span>💡</span><span>Matching mempertemukanmu dengan <b>pengguna asli</b> yang sedang online dan memilih topik yang sama — lewat antrean server.</span></div>
+
+    <div class="card" style="margin-top:16px">
+      <h2 style="font-size:18px">Mulai Sesi Baru</h2>
+      <p class="sub" style="font-weight:700;color:var(--ink);margin-top:14px">1 · Peranmu di sesi ini</p>
+      <div class="role-row">
+        <button class="role-opt sel" type="button" data-role="Talker"><b>🗣️ Talker</b><span>Kamu yang bercerita, pendengar menemani ceritamu.</span></button>
+        <button class="role-opt" type="button" data-role="Listener"><b>👂 Listener</b><span>Kamu yang mendengarkan cerita orang lain.</span></button>
+      </div>
+      <p class="sub" style="font-weight:700;color:var(--ink);margin-top:16px">2 · Topik yang ingin dibahas</p>
+      <div class="topics" id="topicGrid"></div>
+      <p class="sub" style="font-weight:700;color:var(--ink);margin-top:16px">3 · Cara matching</p>
+      <div class="mode-row">
+        <button class="mode-opt sel" type="button" data-mode="topik">Berdasarkan Topik</button>
+        <button class="mode-opt" type="button" data-mode="acak">Acak Saja</button>
+      </div>
+      <button class="btn btn-primary" id="startBtn" type="button">🔍 Cari Lawan Bicara — Pakai 1 Token</button>
+      <p class="hint" id="startHint">Token akan terpotong saat sesi dimulai, bukan saat pencarian.</p>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2 style="font-size:18px">Cara Kerja someOne</h2>
+      <div style="margin-top:6px">
+        <div class="step-row"><span class="n">1</span><div><b>Pilih topik</b><p>Tentukan peran dan topik — relasi, karier, kesehatan mental, keluarga, perkuliahan, atau diri sendiri.</p></div></div>
+        <div class="step-row"><span class="n">2</span><div><b>Matching anonim</b><p>Sistem mencarikan lawan bicara dengan topik yang sama. Keduanya hanya saling tahu nama panggilan.</p></div></div>
+        <div class="step-row"><span class="n">3</span><div><b>Deep talk 45 menit</b><p>Satu token membuka satu sesi. Timer berjalan dan sesi berakhir otomatis saat waktu habis.</p></div></div>
+        <div class="step-row"><span class="n">4</span><div><b>Aman terkendali</b><p>Moderasi otomatis memblokir data pribadi. Tombol laporkan &amp; blokir selalu tersedia di ruang chat.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBROLAN (daftar sesi) ============ -->
+<section class="screen" id="view-chats">
+  <div class="pad">
+    <div class="home-head">
+      <h1 style="font-size:25px">Obrolan</h1>
+      <p>Sesi yang sedang berjalan dan riwayat deep talk kamu.</p>
+    </div>
+
+    <h2 class="sec-title" style="margin-top:18px">Sesi Berjalan</h2>
+    <button class="session-item" id="activeCard" type="button" style="display:none">
+      <span class="avatar" id="activeInitial">P</span>
+      <span class="meta"><b id="activePartner">Pendengar</b><span id="activeMeta">Topik · 45:00</span></span>
+      <span class="tag ok">Aktif</span>
+    </button>
+    <div class="empty" id="chatEmpty">Belum ada sesi aktif. Mulai sesi dari Beranda — setelah matching berhasil, ruang chatmu muncul di sini.</div>
+
+    <h2 class="sec-title">Riwayat Sesi</h2>
+    <div class="history-list" id="historyList">
+      <div class="empty">Belum ada riwayat. Sesi yang sudah selesai akan tercatat di sini.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RUANG CHAT ============ -->
+<section class="screen" id="view-room">
+  <div class="pad-room">
+    <div class="room-head">
+      <button class="back" id="roomBackBtn" type="button" title="Kembali ke Obrolan" aria-label="Kembali"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="avatar" id="partnerInitial" style="width:44px;height:44px;font-size:18px">P</div>
+      <div class="who">
+        <b id="partnerAlias">Pendengar</b>
+        <span style="font-size:12.5px;color:var(--muted)"><span class="online-dot"></span><span id="partnerStatus">Online</span> · <span id="partnerTopic">Topik</span></span>
+      </div>
+      <div class="timer-chip" id="timerBox"><span id="timerText">45:00</span></div>
+    </div>
+    <div class="room-actions">
+      <button class="btn btn-ghost btn-sm" id="revealBtn" type="button">🔓 Reveal (Premium)</button>
+      <button class="btn btn-ghost btn-sm" id="reportBtn" type="button">🚩 Laporkan</button>
+      <button class="btn btn-ghost btn-sm" id="blockBtn" type="button">⛔ Blokir</button>
+      <button class="btn btn-danger btn-sm" id="endBtn" type="button">Akhiri Sesi</button>
+    </div>
+    <div class="reveal-box" id="revealBox"></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="mod-warn" id="modWarn"></div>
+    <form class="chat-input" id="chatForm">
+      <textarea id="chatInput" rows="1" placeholder="Tulis ceritamu di sini…" maxlength="1000"></textarea>
+      <button class="send-btn" type="submit" title="Kirim pesan" aria-label="Kirim pesan"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ JELAJAHI ============ -->
+<section class="screen" id="view-explore">
+  <div class="pad">
+    <div class="home-head">
+      <h1 style="font-size:25px">Jelajahi</h1>
+      <p>Topik-topik yang bisa kamu bahas, dan bagaimana someOne menjaga ruang ini tetap aman.</p>
+    </div>
+    <h2 class="sec-title" style="margin-top:18px">Topik Deep Talk</h2>
+    <div class="topics" id="exploreTopics"></div>
+
+    <h2 class="sec-title">Keamanan &amp; Anonimitas</h2>
+    <div class="card">
+      <div class="step-row"><span class="n">✓</span><div><b>100% anonim</b><p>Hanya nama panggilan acak yang tampil. Tidak ada nama asli, foto, atau kontak.</p></div></div>
+      <div class="step-row"><span class="n">✓</span><div><b>Moderasi otomatis</b><p>Nomor HP, email, tautan, dan ajakan pindah aplikasi terdeteksi dan diblokir sebelum terkirim.</p></div></div>
+      <div class="step-row"><span class="n">✓</span><div><b>Lapor &amp; blokir kapan saja</b><p>Setiap laporan ditinjau moderator, dan pengguna yang diblokir tidak akan dipasangkan lagi denganmu.</p></div></div>
+    </div>
+
+    
+  </div>
+</section>
+
+<!-- ============ PREMIUM ============ -->
+<section class="screen" id="view-premium">
+  <div class="pad">
+    <div class="home-head">
+      <h1 style="font-size:25px">someOne Premium</h1>
+      <p>Ruang bercerita lebih leluasa — tanpa batas token, dengan kendali identitas di tanganmu.</p>
+    </div>
+    <div style="margin-top:14px"><span class="tag" id="premiumStatusTag">Status: Gratis</span></div>
+
+    <div class="price-card" style="margin-top:14px">
+      <div style="font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px;opacity:.85">Paket Premium</div>
+      <div class="price">Rp15.000<small> /bulan</small></div>
+      <p style="opacity:.9;font-size:14px;max-width:34ch;margin:10px auto 0">Lebih murah dari sekali ngopi — untuk sesi deep talk tanpa batas selama sebulan penuh.</p>
+      <button class="btn btn-amber" id="buyPremiumBtn" type="button" style="margin-top:18px">Aktifkan Premium</button>
+      <p style="font-size:12px;opacity:.75;margin-top:12px">Bayar Rp15.000 lewat QRIS / DANA / GoPay / Transfer Bank.</p>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2 style="font-size:18px">Gratis vs Premium</h2>
+      <table class="compare" style="margin-top:8px">
+        <thead><tr><th>Fitur</th><th class="c">Gratis</th><th class="c">Premium</th></tr></thead>
+        <tbody>
+          <tr><td>Sesi deep talk</td><td class="c">2 token / hari</td><td class="c"><b>Tanpa batas</b></td></tr>
+          <tr><td>Durasi per sesi</td><td class="c">45 menit</td><td class="c">45 menit</td></tr>
+          <tr><td>Matching berdasarkan topik</td><td class="c">✓</td><td class="c">✓</td></tr>
+          <tr><td>Reveal identitas dua arah</td><td class="c">—</td><td class="c"><b>✓</b></td></tr>
+          <tr><td>Swipe to match (tanpa foto)</td><td class="c">—</td><td class="c"><b>✓</b></td></tr>
+          <tr><td>Moderasi &amp; lapor/blokir</td><td class="c">✓</td><td class="c">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-title">Swipe to Match <span class="tag amber">Premium</span></h2>
+    <p style="color:var(--ink2);font-size:14.5px;margin:0">Pilih lawan bicara dari kartu profil anonim — hanya nama panggilan, topik, dan suasana hati. Tidak ada foto, sesuai prinsip anonimitas someOne.</p>
+    <div id="swipeArea" style="margin-top:14px">
+      <div class="swipe-card" id="swipeCard"></div>
+      <div class="lock-note" id="swipeLock">🔒 Fitur ini khusus Premium. Aktifkan Premium di atas untuk mencoba swipe to match.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROFIL ============ -->
+<section class="screen" id="view-profile">
+  <div class="pad">
+    <div class="prof-head">
+      <div class="avatar" id="profInitial">T</div>
+      <h1 style="font-size:23px" id="profAlias">Teman</h1>
+      <p style="color:var(--muted);font-size:13.5px;margin:4px 0 0" id="profEmail">—</p>
+      <div style="margin-top:10px"><span class="tag" id="profStatus">Akun Gratis</span> <span class="tag amber" id="profToken">Token: 2</span></div>
+    </div>
+
+    <h2 class="sec-title">Akun</h2>
+    <div class="menu-list">
+      <button class="menu-item" type="button" id="profPremiumBtn"><span>⭐ someOne Premium</span><span class="chev">›</span></button>
+      <button class="menu-item" type="button" id="profModeratorBtn"><span>🛡️ Panel Moderator</span><span class="chev">›</span></button>
+      <button class="menu-item" type="button" id="logoutBtn"><span>🚪 Keluar</span><span class="chev">›</span></button>
+    </div>
+    <p class="hint">Panel Moderator hanya bisa dibuka oleh akun moderator/admin. Akun moderator dibuat oleh admin lewat database (lihat README).</p>
+
+    
+  </div>
+</section>
+
+<!-- ============ MODERATOR ============ -->
+<section class="screen" id="view-moderator">
+  <div class="pad">
+    <button class="btn btn-ghost btn-sm" id="modBackBtn" type="button" style="margin-bottom:12px">‹ Kembali ke Profil</button>
+    <div class="home-head">
+      <h1 style="font-size:25px">Panel Moderator</h1>
+      <p>Meninjau laporan pengguna (FR-06) dan catatan moderasi otomatis (FR-05).</p>
+    </div>
+
+    <div class="stats" style="margin-top:16px">
+      <div class="stat"><div class="v" id="statReports">0</div><div class="l">Laporan Masuk</div></div>
+      <div class="stat"><div class="v" id="statBlocked">0</div><div class="l">Pesan Diblokir Moderasi</div></div>
+      <div class="stat"><div class="v" id="statUsersBlocked">0</div><div class="l">Pengguna Diblokir</div></div>
+      <div class="stat"><div class="v" id="statSessions">0</div><div class="l">Sesi Selesai</div></div>
+    </div>
+<h2 class="sec-title">Pengajuan Premium</h2>
+<div class="history-list" id="premiumQueue"></div>
+    <h2 class="sec-title">Laporan Pengguna</h2>
+    <div class="history-list" id="reportList"></div>
+
+    <h2 class="sec-title">Log Moderasi Otomatis</h2>
+    <div class="history-list" id="modLogList"></div>
+  </div>
+</section>
+
+<!-- Navigasi web -->
+<nav class="bottomnav" id="bottomNav">
+  <button data-nav="home" class="active" type="button"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>Beranda</button>
+  <button data-nav="chats" type="button"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z"/></svg></span>Obrolan</button>
+  <button data-nav="explore" type="button"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>Jelajahi</button>
+  <button data-nav="premium" type="button"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg></span>Premium</button>
+  <button data-nav="profile" type="button"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>Profil</button>
+</nav>
+
+<!-- Matching overlay -->
+<div class="overlay" id="matchOverlay">
+  <div class="modal center">
+    <div class="pulse"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+    <h2 id="matchTitle">Mencari lawan bicara…</h2>
+    <p style="color:var(--ink2)" id="matchDesc">Mencocokkan topik dan peranmu dengan pendengar yang tersedia.</p>
+    <button class="btn btn-ghost" id="cancelMatchBtn" type="button" style="margin-top:10px">Batalkan Pencarian</button>
+  </div>
+</div>
+
+<!-- Report overlay -->
+<div class="overlay" id="reportOverlay">
+  <div class="modal">
+    <h2>Laporkan Pengguna</h2>
+    <p style="color:var(--ink2);font-size:14.5px">Laporanmu anonim dan akan ditinjau moderator. Sesi tetap berjalan kecuali kamu memilih memblokir.</p>
+    <form id="reportForm">
+      <div class="reason-list">
+        <label class="reason"><input type="radio" name="reason" value="hate_speech" checked> Meminta data pribadi / kontak luar</label>
+        <label class="reason"><input type="radio" name="reason" value="bullying"> Kata-kata kasar atau melecehkan</label>
+        <label class="reason"><input type="radio" name="reason" value="spam"> Spam atau promosi</label>
+        <label class="reason"><input type="radio" name="reason" value="pelecehan"> Membuat tidak nyaman</label>
+        <label class="reason"><input type="radio" name="reason" value="lainnya"> Lainnya</label>
+      </div>
+      <label class="f"><span>Catatan tambahan (opsional)</span><input id="reportNote" type="text" maxlength="140" placeholder="Ceritakan singkat kejadiannya…" /></label>
+      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+        <button class="btn btn-primary" type="submit" style="width:auto;margin-top:0;flex:1">Kirim Laporan</button>
+        <button class="btn btn-ghost" type="button" id="cancelReportBtn">Batal</button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- Payment overlay -->
+<div class="overlay" id="payOverlay">
+  <div class="modal center">
+    <h2>Pembayaran Premium</h2>
+    <p style="color:var(--ink2);font-size:14.5px">Paket Premium · 1 bulan</p>
+    <div style="font-size:26px;font-weight:800;margin:6px 0 2px">Rp15.000</div>
+    <div class="reason-list" style="text-align:left;margin-top:14px">
+      <label class="reason"><input type="radio" name="paymethod" value="QRIS" checked> QRIS</label>
+      <label class="reason"><input type="radio" name="paymethod" value="DANA"> DANA</label>
+      <label class="reason"><input type="radio" name="paymethod" value="GoPay"> GoPay</label>
+      <label class="reason"><input type="radio" name="paymethod" value="Transfer Bank"> Transfer Bank</label>
+    </div>
+    <div style="margin-top:16px">
+      <img id="payQrImg" src="qr-dana.jpeg" alt="Kode QR DANA" width="180" height="180" style="border-radius:12px;border:1px solid var(--border)">
+      <p style="font-size:13px;color:var(--ink2);margin-top:10px" id="payQrNote">Scan kode QR DANA di atas untuk bayar Rp15.000.</p>
+    </div>
+    <label class="f" style="text-align:left;margin-top:16px"><span>Upload bukti pembayaran (screenshot transfer)</span>
+  <input type="file" id="buktiInput" accept="image/*" style="width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)">
+</label>
+<img id="buktiPreview" alt="Preview bukti pembayaran" style="display:none;max-width:180px;margin-top:10px;border-radius:12px;border:1px solid var(--line)">
+    <p style="font-size:12px;opacity:.75;margin-top:12px">Pembayaran ke DANA 0852 •••• 7094. Setelah bayar, tekan Saya Sudah Bayar.</p>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+      <button class="btn btn-primary" type="button" id="confirmPayBtn" style="flex:1">Saya Sudah Bayar</button>
+      <button class="btn btn-ghost" type="button" id="cancelPayBtn">Batal</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+</div><!-- /phone -->
+</div><!-- /stage -->
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+"use strict";
+/* =====================================================================
+   someOne — frontend TERPADU (tersambung ke backend asli)
+   ---------------------------------------------------------------------
+   File ini adalah frontend nyata yang memanggil
+   panggilan nyata ke backend:
+     - Auth      : POST /api/auth/register, POST /api/auth/login (JWT)
+     - Token     : GET  /api/tokens/saldo
+     - Topik     : GET  /api/tokens/topik
+     - Matching  : Socket.io 'cari_lawan'  -> 'sesi_dimulai'
+     - Chat      : Socket.io 'kirim_pesan' -> 'pesan_baru' / 'pesan_diblokir'
+                   (cadangan kalau socket putus: POST /api/messages)
+     - Sesi      : GET  /api/sessions, GET /api/sessions/:id,
+                   POST /api/sessions/:id/akhiri, POST .../reveal
+     - Laporan   : POST /api/reports, POST /api/reports/blokir
+     - Premium   : GET  /api/premium/status, POST /api/premium/aktifkan,
+                   GET  /api/premium/swipe/saya, POST /api/premium/swipe
+     - Moderator : GET  /api/moderator/laporan, /statistik,
+                   POST /api/moderator/laporan/:id/putuskan
+   Backend disajikan dari alamat yang sama (express.static), jadi
+   API_BASE cukup "" (same-origin). Kalau file ini dibuka langsung
+   (file://), API_BASE jatuh ke http://localhost:3000 dan aplikasi
+   memberi tahu pengguna untuk membuka lewat server.
+   ===================================================================== */
+
+/* ================= Konfigurasi ================= */
+var API = (window.location.protocol === "file:")
+  ? "http://localhost:3000"
+  : "";
+
+/* ================= State ================= */
+var TOPIC_META = {
+  "Relasi":           { icon: "💞", desc: "Pasangan, pertemanan, HTS" },
+  "Karier":           { icon: "💼", desc: "Kerja, burnout, arah hidup" },
+  "Kesehatan Mental": { icon: "🧠", desc: "Cemas, overthinking, lelah batin" },
+  "Keluarga":         { icon: "🏠", desc: "Orang tua, saudara, rumah" },
+  "Perkuliahan":      { icon: "🎓", desc: "Tugas, skripsi, dosen, organisasi" },
+  "Diri Sendiri":     { icon: "🌱", desc: "Quarter-life, jati diri, kesepian" }
+};
+var TOPICS = []; /* diisi dari GET /api/tokens/topik: [{id_topik, nama, icon, desc}] */
+
+var state = {
+  user: null, token: null,
+  tokens: 2, premium: false,
+  role: "Talker", topicId: null, topicName: "Kesehatan Mental", mode: "topik",
+  session: null, sessionsDone: 0, blockedMessages: 0, usersBlocked: 0,
+  reports: [], swipeCards: [], swipeIdx: 0, revealed: false
+};
+var seenMsgIds = {};
+
+/* ================= Helpers ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmtClock(d){ d = d instanceof Date ? d : new Date(d); return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2); }
+function nowTime(){ return fmtClock(new Date()); }
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3400);
+}
+function randomAlias(){
+  var words = ["Senja","Hujan","Langit","Embun","Kala","Ruang","Pagi","Lara","Bayu","Tepi","Nyala","Sunyi","Rimba","Cahaya","Peluk","Teduh"];
+  return words[Math.floor(Math.random()*words.length)] + "_" + Math.floor(10 + Math.random()*89);
+}
+function greeting(){
+  var h = new Date().getHours();
+  if (h >= 4 && h < 11) return "Selamat pagi";
+  if (h >= 11 && h < 15) return "Selamat siang";
+  if (h >= 15 && h < 19) return "Selamat sore";
+  return "Selamat malam";
+}
+
+/* ================= API (REST + JWT) ================= */
+function api(path, opts){
+  opts = opts || {};
+  var headers = {};
+  if (state.token) headers["Authorization"] = "Bearer " + state.token;
+  if (opts.body && typeof opts.body !== "string") {
+    opts.body = JSON.stringify(opts.body);
+    headers["Content-Type"] = "application/json";
+  }
+  opts.headers = headers;
+  return fetch(API + path, opts).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(data){
+      if (!r.ok) {
+        var err = new Error((data && data.error) || ("Gagal memuat data (" + r.status + ")"));
+        err.status = r.status;
+        throw err;
+      }
+      return data;
+    });
+  });
+}
+
+/* ================= Navigasi ================= */
+var VIEWS = ["auth","onboard","home","chats","room","explore","premium","profile","moderator"];
+var NAVMAP = { home:"home", chats:"chats", room:"chats", explore:"explore", premium:"premium", profile:"profile", moderator:"profile" };
+function showView(name){
+  VIEWS.forEach(function(v){ $("view-"+v).classList.toggle("active", v === name); });
+  var chrome = !!state.user && name !== "auth" && name !== "onboard";
+  $("appHeader").classList.toggle("show", chrome && name !== "room");
+  $("bottomNav").classList.toggle("show", chrome && name !== "room");
+  document.querySelectorAll("#bottomNav button").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-nav") === NAVMAP[name]);
+  });
+  window.scrollTo(0, 0);
+  if (name === "moderator") renderModerator();
+  if (name === "premium") renderSwipe();
+  if (name === "profile") renderProfile();
+  if (name === "chats") loadSessions();
+}
+document.querySelectorAll("#bottomNav button").forEach(function(b){
+  b.addEventListener("click", function(){
+    var target = b.getAttribute("data-nav");
+    if (!state.user){ toast("Masuk dulu ya — daftar cepat dengan nama panggilan anonim."); showView("auth"); return; }
+    showView(target);
+  });
+});
+
+/* ================= Token & profil ================= */
+function renderTokens(){
+  var pill = $("tokenPillText"), num = $("tokenNum"), of = $("tokenOf"),
+      bar = $("tokenBar"), desc = $("tokenDesc"),
+      startBtn = $("startBtn"), hint = $("startHint");
+  if (state.premium){
+    pill.textContent = "Premium · Tanpa Batas";
+    num.textContent = "∞"; of.textContent = "sesi tanpa batas"; bar.style.width = "100%";
+    desc.innerHTML = "Akun Premium aktif — kamu bisa memulai sesi kapan saja tanpa memotong token.";
+    startBtn.disabled = false; startBtn.textContent = "🔍 Cari Lawan Bicara — Premium (Tanpa Token)";
+    hint.textContent = "Premium aktif: tidak ada token yang terpotong.";
+  } else {
+    pill.textContent = "Token: " + state.tokens + " / hari";
+    num.textContent = state.tokens; of.textContent = "dari 2 token";
+    bar.style.width = (state.tokens / 2 * 100) + "%";
+    desc.innerHTML = "1 token = 1 sesi deep talk selama <b>45 menit</b>. Token diperbarui menjadi 2 lagi besok pagi.";
+    if (state.tokens > 0){
+      startBtn.disabled = false; startBtn.textContent = "🔍 Cari Lawan Bicara — Pakai 1 Token";
+      hint.textContent = "Token akan terpotong saat sesi dimulai, bukan saat pencarian. Sisa token saat ini: " + state.tokens + ".";
+    } else {
+      startBtn.disabled = true; startBtn.textContent = "Token Hari Ini Habis";
+      hint.textContent = "Token habis — gunakan tombol “Perbarui Saldo Token” di atas untuk memeriksa, atau aktifkan Premium untuk sesi tanpa batas.";
+      desc.innerHTML = "Token hari ini sudah habis. Di aplikasi asli, token kembali jadi 2 besok pagi — atau kamu bisa upgrade ke <b>Premium</b> untuk sesi tanpa batas.";
+    }
+  }
+  renderProfile();
+}
+function renderProfile(){
+  if (!state.user) return;
+  $("profAlias").textContent = state.user.alias;
+  $("profEmail").textContent = state.user.email;
+  $("profInitial").textContent = state.user.alias.charAt(0).toUpperCase();
+  $("profStatus").textContent = state.premium ? "Premium Aktif" : "Akun Gratis";
+  $("profStatus").className = "tag" + (state.premium ? " ok" : "");
+  $("profToken").textContent = state.premium ? "Sesi tanpa batas" : "Token: " + state.tokens + " / 2";
+}
+async function refreshSaldo(){
+  var d = await api("/api/tokens/saldo");
+  state.premium = !!d.premium;
+  state.tokens = d.premium ? null : d.saldo;
+  if (state.tokens == null && !state.premium) state.tokens = 0;
+  if (state.premium) state.tokens = 2;
+  renderTokens();
+  return d;
+}
+async function refreshPremium(){
+  try {
+    var d = await api("/api/premium/status");
+    state.premium = !!d.premium;
+    state.menungguPremium = !!d.menunggu;
+    if (state.premium && state.user) state.user.status_premium = true;
+    var tag = $("premiumStatusTag");
+    if (tag){
+      if (state.premium){ tag.textContent = "Status: Premium Aktif"; tag.className = "tag ok"; }
+      else if (state.menungguPremium){ tag.textContent = "Status: Menunggu Verifikasi"; tag.className = "tag amber"; }
+      else { tag.textContent = "Status: Gratis"; tag.className = "tag"; }
+    }
+    var btn = $("buyPremiumBtn");
+    if (btn){
+      if (state.premium) btn.textContent = "✓ Premium Aktif";
+      else if (state.menungguPremium) btn.textContent = "Menunggu Verifikasi";
+      else btn.textContent = "Aktifkan Premium";
+    }
+  } catch (e) { /* status premium gagal dibaca — pakai saldo token saja */ }
+  renderTokens();
+}
+async function refreshAll(){
+  await refreshSaldo();
+  await refreshPremium();
+  renderTokens();
+}
+
+/* ================= Socket.io (real-time, nyata) ================= */
+var socket = null, socketReady = false, pollTimer = null;
+
+function ensureSocketLib(cb){
+  if (typeof io !== "undefined") return cb();
+  var s = document.createElement("script");
+  s.src = "https://cdn.socket.io/4.8.1/socket.io.min.js";
+  s.onload = function(){ cb(); };
+  s.onerror = function(){ cb(); };
+  document.head.appendChild(s);
+}
+function connectSocket(){
+  if (!state.token) return;
+  ensureSocketLib(function(){
+    if (typeof io === "undefined") {
+      /* Tanpa library Socket.io (misal dibuka sebagai file:// tanpa
+         internet): chat tetap bisa lewat REST + polling di bawah. */
+      toast("Mode real-time tidak tersedia — chat memakai mode polling. Buka lewat http://localhost:3000 untuk mode real-time.");
+      return;
+    }
+    if (socket) socket.disconnect();
+    socket = io(API || undefined, { auth: { token: state.token } });
+    socket.on("connect", function(){ socketReady = true; stopPolling(); });
+    socket.on("disconnect", function(){ socketReady = false; });
+    socket.on("connect_error", function(){ socketReady = false; });
+    socket.on("mencari_lawan", function(){
+      $("matchTitle").textContent = "Mencari lawan bicara…";
+      $("matchDesc").textContent = "Kamu sudah masuk antrean. Menunggu pengguna lain yang memilih topik yang sama…";
+    });
+    socket.on("sesi_dimulai", onSesiDimulai);
+    socket.on("pesan_baru", onPesanBaru);
+    socket.on("pesan_diblokir", function(d){
+      state.blockedMessages++;
+      showBlocked(d.alasan || "informasi pribadi / kontak");
+    });
+    socket.on("pesan_gagal", function(d){ toast((d && d.error) || "Gagal mengirim pesan."); });
+    socket.on("sesi_berakhir", function(d){
+      endSession(false, (d && d.pesan) || "Sesi berakhir.");
+    });
+    socket.on("token_habis", function(d){
+      $("matchOverlay").classList.remove("show");
+      toast((d && d.pesan) || "Token hari ini habis.");
+      refreshAll();
+    });
+    socket.on("gagal_matching", function(d){
+      $("matchOverlay").classList.remove("show");
+      toast((d && d.error) || "Gagal mencari lawan bicara. Coba lagi.");
+    });
+  });
+}
+function disconnectSocket(){
+  socketReady = false;
+  if (socket) { socket.disconnect(); socket = null; }
+  stopPolling();
+}
+/* Cadangan kalau socket tidak tersambung: polling detail sesi. */
+function startPolling(){
+  stopPolling();
+  pollTimer = setInterval(function(){
+    if (state.session) loadSessionMessages(state.session.id_sesi, true);
+  }, 5000);
+}
+function stopPolling(){ if (pollTimer){ clearInterval(pollTimer); pollTimer = null; } }
+
+/* ================= Auth & onboarding ================= */
+var authMode = "register";
+function setAuthMode(m){
+  authMode = m;
+  $("tabRegister").classList.toggle("active", m === "register");
+  $("tabLogin").classList.toggle("active", m === "login");
+  $("authTitle").textContent = m === "register" ? "Buat akun anonimmu" : "Selamat datang kembali";
+  $("authSubmit").textContent = m === "register" ? "Daftar & Masuk" : "Masuk";
+  $("aliasInput").closest("label").style.display = m === "register" ? "block" : "none";
+}
+$("tabRegister").addEventListener("click", function(){ setAuthMode("register"); });
+$("tabLogin").addEventListener("click", function(){ setAuthMode("login"); });
+$("diceBtn").addEventListener("click", function(){ $("aliasInput").value = randomAlias(); });
+$("aliasInput").value = randomAlias();
+
+var OB_STEPS = [
+  { icon: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/></svg>',
+    title: "Janji anonimitas",
+    text: "Kamu hanya dikenal lewat nama panggilan acak. Tidak ada nama asli, foto, atau kontak yang ditampilkan ke lawan bicara — identitasmu tetap milikmu." },
+  { icon: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
+    title: "Token & sesi 45 menit",
+    text: "Setiap hari kamu dapat 2 token gratis. Satu token membuka satu sesi deep talk selama 45 menit, dan timer sesi berjalan begitu kamu terhubung." },
+  { icon: '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z"/></svg>',
+    title: "Aturan keamanan",
+    text: "Jangan bagikan data pribadi — nomor HP, email, dan ajakan pindah aplikasi diblokir otomatis oleh moderasi. Kamu juga bisa melaporkan & memblokir kapan saja." }
+];
+var obIdx = 0;
+function renderOb(){
+  var s = OB_STEPS[obIdx];
+  $("obIcon").innerHTML = s.icon;
+  $("obTitle").textContent = s.title;
+  $("obText").textContent = s.text;
+  var dots = $("obDots").children;
+  for (var i = 0; i < dots.length; i++) dots[i].classList.toggle("on", i === obIdx);
+  $("obNext").textContent = obIdx === OB_STEPS.length - 1 ? "Mulai Bercerita" : "Lanjut";
+}
+$("obNext").addEventListener("click", function(){
+  if (obIdx < OB_STEPS.length - 1){ obIdx++; renderOb(); }
+  else showView("home");
+});
+$("obSkip").addEventListener("click", function(){ showView("home"); });
+
+function simpanSesiLogin(data){
+  state.token = data.token;
+  state.user = data.user;
+  localStorage.setItem("someone_token", data.token);
+  localStorage.setItem("someone_user", JSON.stringify(data.user));
+}
+function masukSetelahLogin(data, baruDaftar){
+  simpanSesiLogin(data);
+  $("helloAlias").textContent = data.user.alias;
+  $("greetText").textContent = greeting();
+  connectSocket();
+  refreshAll().catch(function(){});
+  loadTopics().catch(function(){});
+  if (baruDaftar){ obIdx = 0; renderOb(); showView("onboard"); }
+  else showView("home");
+  toast(baruDaftar ? "Akun dibuat. Selamat datang, " + data.user.alias + "!" : "Berhasil masuk. Halo lagi, " + data.user.alias + "!");
+}
+$("authForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var email = $("emailInput").value.trim(), pass = $("passInput").value, err = $("authErr");
+  err.classList.remove("show");
+  if (!/^\S+@\S+\.\S+$/.test(email)){ err.textContent = "Format email belum benar. Contoh: nama@email.com"; err.classList.add("show"); return; }
+  if (pass.length < 6){ err.textContent = "Kata sandi minimal 6 karakter."; err.classList.add("show"); return; }
+  var btn = $("authSubmit"); btn.disabled = true;
+  try {
+    if (authMode === "register"){
+      var alias = $("aliasInput").value.trim() || randomAlias();
+      var d = await api("/api/auth/register", { method: "POST", body: { email: email, password: pass, alias: alias } });
+      masukSetelahLogin(d, true);
+    } else {
+      var d2 = await api("/api/auth/login", { method: "POST", body: { email: email, password: pass } });
+      masukSetelahLogin(d2, false);
+    }
+  } catch (e2) {
+    err.textContent = e2.message || "Gagal masuk. Periksa koneksi ke server, lalu coba lagi.";
+    err.classList.add("show");
+  } finally { btn.disabled = false; }
+});
+$("logoutBtn").addEventListener("click", function(){
+  endSession(true);
+  disconnectSocket();
+  state.user = null; state.token = null; state.premium = false;
+  localStorage.removeItem("someone_token");
+  localStorage.removeItem("someone_user");
+  showView("auth"); toast("Kamu sudah keluar. Sampai jumpa lagi.");
+});
+$("profPremiumBtn").addEventListener("click", function(){ showView("premium"); });
+$("profModeratorBtn").addEventListener("click", function(){
+  if (!state.user || (state.user.peran !== "moderator" && state.user.peran !== "admin")){
+    toast("Panel Moderator hanya bisa dibuka oleh akun moderator/admin.");
+    return;
+  }
+  showView("moderator");
+});
+$("modBackBtn").addEventListener("click", function(){ showView("profile"); });
+$("roomBackBtn").addEventListener("click", function(){ showView("chats"); });
+$("activeCard").addEventListener("click", function(){
+  if (state.session) showView("room");
+  else if (state.activeSessionId) openSession(state.activeSessionId);
+});
+
+/* ================= Home: peran / topik / mode ================= */
+function topicMeta(nama){
+  return TOPIC_META[nama] || { icon: "💬", desc: "Topik deep talk" };
+}
+function topicNameById(id){
+  var t = TOPICS.filter(function(x){ return x.id_topik === id; })[0];
+  return t ? t.nama : "Umum";
+}
+async function loadTopics(){
+  try {
+    var d = await api("/api/tokens/topik");
+    TOPICS = (d.topik || []).map(function(t){
+      var m = topicMeta(t.nama);
+      return { id_topik: t.id_topik, nama: t.nama, icon: m.icon, desc: m.desc };
+    });
+  } catch (e) {
+    /* Kalau server belum bisa dijangkau, pakai daftar lokal supaya
+       layar tetap bisa dibuka — tapi matching tetap butuh server. */
+    var names = Object.keys(TOPIC_META);
+    TOPICS = names.map(function(n, i){
+      return { id_topik: i + 1, nama: n, icon: TOPIC_META[n].icon, desc: TOPIC_META[n].desc };
+    });
+  }
+  if (!state.topicId && TOPICS.length){
+    var mental = TOPICS.filter(function(t){ return t.nama === "Kesehatan Mental"; })[0];
+    var pertama = mental || TOPICS[0];
+    state.topicId = pertama.id_topik; state.topicName = pertama.nama;
+  }
+  buildTopics($("topicGrid"), true);
+  buildTopics($("exploreTopics"), false);
+}
+function buildTopics(container, selectable){
+  if (!container) return;
+  container.innerHTML = "";
+  TOPICS.forEach(function(t){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "topic" + (selectable && t.id_topik === state.topicId ? " sel" : "");
+    b.setAttribute("data-topic", t.id_topik);
+    b.innerHTML = '<span class="tic">' + t.icon + '</span><b>' + esc(t.nama) + '</b><span>' + esc(t.desc) + '</span>';
+    b.addEventListener("click", function(){
+      state.topicId = t.id_topik; state.topicName = t.nama;
+      document.querySelectorAll("#topicGrid .topic").forEach(function(x){
+        x.classList.toggle("sel", Number(x.getAttribute("data-topic")) === t.id_topik);
+      });
+      if (!selectable){
+        showView("home");
+        toast("Topik " + t.nama + " dipilih — tinggal klik Cari Lawan Bicara.");
+      }
+    });
+    container.appendChild(b);
+  });
+}
+document.querySelectorAll("[data-role]").forEach(function(b){
+  b.addEventListener("click", function(){
+    state.role = b.getAttribute("data-role");
+    document.querySelectorAll("[data-role]").forEach(function(x){ x.classList.toggle("sel", x === b); });
+  });
+});
+document.querySelectorAll("[data-mode]").forEach(function(b){
+  b.addEventListener("click", function(){
+    state.mode = b.getAttribute("data-mode");
+    document.querySelectorAll("[data-mode]").forEach(function(x){ x.classList.toggle("sel", x === b); });
+  });
+});
+/* Tombol ini hanya memuat
+   ulang saldo token asli dari server. Token baru hanya masuk
+   besok pagi (00:00) sesuai aturan 2 token/hari. */
+$("resetDayBtn").addEventListener("click", async function(){
+  if (state.premium){ toast("Akun Premium tidak memakai token harian."); return; }
+  try { await refreshSaldo(); toast("Saldo token diperbarui — sisa " + state.tokens + " token hari ini."); }
+  catch (e){ toast("Gagal memuat saldo: " + e.message); }
+});
+
+/* ================= Daftar sesi (Obrolan) ================= */
+async function loadSessions(){
+  if (!state.user) return;
+  try {
+    var d = await api("/api/sessions");
+    var list = d.sesi || [];
+    var aktif = null;
+    list.forEach(function(s){ if (s.status === "aktif" && !aktif) aktif = s; });
+    state.activeSessionId = aktif ? aktif.id_sesi : null;
+    if (aktif){
+      $("chatEmpty").style.display = "none";
+      $("activeCard").style.display = "flex";
+      $("activePartner").textContent = aktif.alias_lawan;
+      $("activeInitial").textContent = (aktif.alias_lawan || "P").charAt(0).toUpperCase();
+      $("activeMeta").textContent = (aktif.nama_topik || "Umum") + " · sesi 45 menit";
+    } else {
+      $("activeCard").style.display = "none";
+      $("chatEmpty").style.display = "block";
+    }
+    var hist = $("historyList"); hist.innerHTML = "";
+    var riwayat = list.filter(function(s){ return s.status !== "aktif"; });
+    if (!riwayat.length){
+      hist.innerHTML = "<div class='empty'>Belum ada riwayat. Sesi yang sudah selesai akan tercatat di sini.</div>";
+    }
+    riwayat.forEach(function(s){
+      var div = document.createElement("div");
+      div.className = "history-item";
+      div.innerHTML = "<span>💬 <b>" + esc(s.alias_lawan) + "</b> · " + esc(s.nama_topik || "Umum") + "</span>" +
+        "<span style='color:var(--muted)'>" + fmtClock(s.waktu_mulai) + "</span>" +
+        "<span class='tag'>" + esc(s.status) + "</span>";
+      div.style.cursor = "pointer";
+      div.addEventListener("click", function(){ openSession(s.id_sesi); });
+      hist.appendChild(div);
+    });
+  } catch (e) { /* biarkan layar apa adanya kalau server belum siap */ }
+}
+
+/* ================= Matching nyata (Socket.io + Redis) ================= */
+$("startBtn").addEventListener("click", async function(){
+  if (!state.user){ showView("auth"); return; }
+  if (state.session){ showView("room"); toast("Kamu masih punya sesi aktif — lanjutkan di ruang chat."); return; }
+  try { await refreshSaldo(); } catch (e){ toast("Tidak bisa memeriksa token: " + e.message); return; }
+  if (!state.premium && state.tokens <= 0){ toast("Token hari ini habis."); return; }
+  if (!socketReady && typeof io === "undefined"){
+    toast("Tidak tersambung ke server real-time. Buka aplikasi lewat http://localhost:3000, lalu coba lagi.");
+    return;
+  }
+  $("matchOverlay").classList.add("show");
+  $("matchTitle").textContent = "Mencari lawan bicara…";
+  $("matchDesc").textContent = state.mode === "topik"
+    ? "Mencocokkan topik “" + state.topicName + "” dengan " + (state.role === "Talker" ? "pendengar" : "pencerita") + " yang sedang online…"
+    : "Mencari lawan bicara acak yang sedang online…";
+  if (socketReady){
+    socket.emit("cari_lawan", { id_topik: state.mode === "acak" ? null : state.topicId });
+  } else {
+    /* Socket belum siap (misal baru login): sambungkan dulu, lalu cari. */
+    connectSocket();
+    setTimeout(function(){
+      if (socketReady) socket.emit("cari_lawan", { id_topik: state.mode === "acak" ? null : state.topicId });
+      else { $("matchOverlay").classList.remove("show"); toast("Tidak tersambung ke server. Periksa backend sudah jalan, lalu coba lagi."); }
+    }, 1200);
+  }
+});
+$("cancelMatchBtn").addEventListener("click", async function(){
+  $("matchOverlay").classList.remove("show");
+  try { await api("/api/matching/batal", { method: "POST", body: {} }); } catch (e) { /* abaikan */ }
+  toast("Pencarian dibatalkan. Token tidak terpotong.");
+});
+
+/* ================= Sesi & timer ================= */
+function onSesiDimulai(d){
+  /* d = { id_sesi, waktu_mulai, durasi_menit, alias_lawan } — dari server. */
+  $("matchOverlay").classList.remove("show");
+  openSession(d.id_sesi);
+}
+async function openSession(idSesi){
+  try {
+    var d = await api("/api/sessions/" + idSesi);
+    var mulai = Date.parse(d.sesi.waktu_mulai);
+    var total = (d.sesi.durasi_menit || 45) * 60;
+    var sisa = total - Math.floor((Date.now() - mulai) / 1000);
+    if (d.sesi.status !== "aktif" || sisa <= 0){
+      toast("Sesi ini sudah selesai.");
+      loadSessions();
+      return;
+    }
+    if (state.session && state.session.timerId) clearInterval(state.session.timerId);
+    state.session = {
+      id_sesi: d.sesi.id_sesi,
+      partner: d.lawan.alias,
+      lawanId: d.lawan.id_pengguna,
+      topicName: d.sesi.nama_topik || "Umum",
+      secondsLeft: sisa,
+      timerId: null
+    };
+    state.revealed = false;
+    if (socketReady) socket.emit("gabung_sesi", { id_sesi: d.sesi.id_sesi });
+    else startPolling();
+    $("chatEmpty").style.display = "none";
+    $("activeCard").style.display = "flex";
+    $("activePartner").textContent = d.lawan.alias;
+    $("activeInitial").textContent = (d.lawan.alias || "P").charAt(0).toUpperCase();
+    $("activeMeta").textContent = state.session.topicName + " · sesi 45 menit";
+    $("partnerAlias").textContent = d.lawan.alias;
+    $("partnerInitial").textContent = (d.lawan.alias || "P").charAt(0).toUpperCase();
+    $("partnerTopic").textContent = state.session.topicName;
+    $("partnerStatus").textContent = "Online";
+    $("revealBox").classList.remove("show"); $("revealBox").innerHTML = "";
+    $("msgs").innerHTML = "";
+    seenMsgIds = {};
+    addSys("Sesi dimulai · Topik: " + state.session.topicName + " · Durasi 45 menit");
+    addSys("Kamu terhubung sebagai " + state.user.alias + " dengan " + d.lawan.alias + " — pengguna asli yang sedang online.");
+    (d.pesan || []).forEach(function(p){ renderPesan(p); });
+    updateTimer();
+    state.session.timerId = setInterval(tickTimer, 1000);
+    showView("room");
+    refreshSaldo().catch(function(){});
+    toast("Terhubung! Sesi 45 menit dimulai.");
+  } catch (e) {
+    toast("Gagal membuka sesi: " + e.message);
+  }
+}
+function tickTimer(){
+  if (!state.session) return;
+  state.session.secondsLeft--;
+  if (state.session.secondsLeft <= 0){ endSession(false, "Waktu sesi 45 menit telah habis."); return; }
+  updateTimer();
+}
+function updateTimer(){
+  if (!state.session) return;
+  var s = state.session.secondsLeft, m = Math.floor(s / 60), d = ("0" + (s % 60)).slice(-2);
+  $("timerText").textContent = ("0" + m).slice(-2) + ":" + d;
+  $("timerBox").classList.toggle("warn", s <= 300);
+  $("activeMeta").textContent = state.session.topicName + " · sisa " + ("0" + m).slice(-2) + ":" + d;
+}
+async function loadSessionMessages(idSesi, silent){
+  /* Dipakai mode polling (tanpa socket): ambil pesan terbaru. */
+  try {
+    var d = await api("/api/sessions/" + idSesi);
+    (d.pesan || []).forEach(function(p){ renderPesan(p); });
+  } catch (e) { if (!silent) toast(e.message); }
+}
+
+/* ================= Chat nyata ================= */
+function addMsg(text, who, waktu){
+  var box = $("msgs"), div = document.createElement("div");
+  div.className = "msg " + who;
+  div.innerHTML = esc(text) + "<small>" + (who === "me" ? esc(state.user.alias) : esc(state.session ? state.session.partner : "")) + " · " + (waktu ? fmtClock(waktu) : nowTime()) + "</small>";
+  box.appendChild(div); box.scrollTop = box.scrollHeight;
+  return div;
+}
+function addSys(text){
+  var box = $("msgs"), div = document.createElement("div");
+  div.className = "msg sys"; div.textContent = text;
+  box.appendChild(div); box.scrollTop = box.scrollHeight;
+}
+function addBlockedNote(text){
+  var box = $("msgs"), div = document.createElement("div");
+  div.className = "msg blocked-note"; div.textContent = text;
+  box.appendChild(div); box.scrollTop = box.scrollHeight;
+}
+function showTyping(){
+  var box = $("msgs");
+  var t = box.querySelector(".typing");
+  if (!t){ t = document.createElement("div"); t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>"; box.appendChild(t); }
+  t.classList.add("show"); box.scrollTop = box.scrollHeight;
+  return t;
+}
+function showBlocked(alasan){
+  state.blockedMessages++;
+  var w = $("modWarn");
+  w.textContent = "⛔ Pesan diblokir oleh moderasi otomatis: terdeteksi " + alasan + ". Demi keamanan, jangan bagikan data pribadi atau kontak di luar someOne.";
+  w.classList.add("show");
+  setTimeout(function(){ w.classList.remove("show"); }, 6000);
+  addBlockedNote("Sebuah pesanmu diblokir moderasi (" + alasan + "). Kejadian ini tercatat di server.");
+}
+/* Render satu pesan dari server (riwayat / pesan_baru).
+   Pesan 'diblokir' tidak menampilkan isinya — hanya catatan. */
+function renderPesan(p){
+  if (!p || seenMsgIds[p.id_pesan]) return;
+  seenMsgIds[p.id_pesan] = true;
+  if (p.status_moderasi === "diblokir"){
+    if (p.id_pengirim === state.user.id_pengguna) addBlockedNote("Sebuah pesanmu diblokir moderasi. Kejadian ini tercatat di server.");
+    return;
+  }
+  addMsg(p.isi, p.id_pengirim === state.user.id_pengguna ? "me" : "them", p.waktu_kirim);
+}
+function onPesanBaru(p){
+  if (!state.session || p.id_sesi !== state.session.id_sesi) { loadSessions(); return; }
+  if (seenMsgIds[p.id_pesan]) return;
+  if (p.id_pengirim === state.user.id_pengguna){
+    /* Gema pesan sendiri dari server — tampilkan langsung. */
+    renderPesan(p);
+    return;
+  }
+  /* Pesan asli dari lawan bicara: tampilkan indikator mengetik
+     sebentar sebagai transisi UI, lalu tampilkan pesannya. */
+  var t = showTyping();
+  setTimeout(function(){
+    t.classList.remove("show");
+    renderPesan(p);
+  }, 700);
+}
+$("chatForm").addEventListener("submit", function(e){ e.preventDefault(); sendChat(); });
+$("chatInput").addEventListener("keydown", function(e){
+  if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendChat(); }
+});
+async function sendChat(){
+  if (!state.session){ toast("Belum ada sesi aktif."); return; }
+  var input = $("chatInput"), raw = input.value.trim();
+  if (!raw) return;
+  input.value = "";
+  if (socketReady){
+    /* Moderasi dilakukan server (FR-05). Kalau diblokir, server
+       membalas event 'pesan_diblokir' dan pesan tidak diteruskan. */
+    socket.emit("kirim_pesan", { id_sesi: state.session.id_sesi, isi: raw });
+    return;
+  }
+  /* Cadangan REST kalau socket sedang putus. */
+  try {
+    var d = await api("/api/messages", { method: "POST", body: { id_sesi: state.session.id_sesi, isi: raw } });
+    if (!d.diteruskan){ showBlocked(d.alasan || "informasi pribadi / kontak"); }
+    else if (d.pesan){ renderPesan(d.pesan); }
+  } catch (e) {
+    input.value = raw;
+    toast("Gagal mengirim: " + e.message);
+  }
+}
+
+/* ================= Akhiri sesi / lapor / blokir / reveal ================= */
+async function endSession(silent, reason){
+  if (!state.session){
+    $("activeCard").style.display = "none"; $("chatEmpty").style.display = "block";
+    return;
+  }
+  var id = state.session.id_sesi, partner = state.session.partner, topic = state.session.topicName;
+  clearInterval(state.session.timerId);
+  stopPolling();
+  if (socketReady) socket.emit("akhiri_sesi", { id_sesi: id });
+  else {
+    try { await api("/api/sessions/" + id + "/akhiri", { method: "POST", body: {} }); } catch (e) { /* abaikan */ }
+  }
+  state.session = null; state.sessionsDone++;
+  $("activeCard").style.display = "none"; $("chatEmpty").style.display = "block";
+  addHistory(partner, topic, reason || "Selesai");
+  refreshSaldo().catch(function(){});
+  loadSessions();
+  if (!silent){ showView("chats"); toast(reason || "Sesi berakhir. Terima kasih sudah bercerita."); }
+}
+function addHistory(partner, topic, status){
+  var list = $("historyList");
+  var empty = list.querySelector(".empty"); if (empty) empty.remove();
+  var div = document.createElement("div");
+  div.className = "history-item";
+  div.innerHTML = "<span>💬 <b>" + esc(partner) + "</b> · " + esc(topic) + "</span><span style='color:var(--muted)'>" + nowTime() + "</span><span class='tag'>" + esc(status) + "</span>";
+  list.prepend(div);
+}
+$("endBtn").addEventListener("click", function(){ endSession(false, "Kamu mengakhiri sesi."); });
+
+$("reportBtn").addEventListener("click", function(){
+  if (!state.session) return;
+  $("reportOverlay").classList.add("show");
+});
+$("cancelReportBtn").addEventListener("click", function(){ $("reportOverlay").classList.remove("show"); });
+$("reportForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  if (!state.session) return;
+  var alasan = document.querySelector('input[name="reason"]:checked').value;
+  var catatan = $("reportNote").value.trim();
+  var btn = e.target.querySelector('button[type="submit"]'); btn.disabled = true;
+  try {
+    await api("/api/reports", { method: "POST", body: { id_sesi: state.session.id_sesi, alasan: alasan, catatan: catatan || null } });
+    $("reportOverlay").classList.remove("show"); $("reportNote").value = "";
+    addSys("Laporanmu terkirim ke moderator. Sesi ini ditandai 'dilaporkan' di server. Terima kasih sudah membantu menjaga ruang ini tetap aman.");
+    toast("Laporan terkirim. Moderator akan meninjaunya di Panel Moderator.");
+  } catch (err) {
+    toast("Gagal mengirim laporan: " + err.message);
+  } finally { btn.disabled = false; }
+});
+$("blockBtn").addEventListener("click", async function(){
+  if (!state.session || !state.session.lawanId) return;
+  var partner = state.session.partner, lawanId = state.session.lawanId;
+  try {
+    await api("/api/reports/blokir", { method: "POST", body: { id_diblokir: lawanId } });
+    state.usersBlocked++;
+    endSession(false, partner + " telah diblokir. Kamu tidak akan dipasangkan lagi dengannya.");
+  } catch (e) {
+    toast("Gagal memblokir: " + e.message);
+  }
+});
+$("revealBtn").addEventListener("click", async function(){
+  if (!state.session) return;
+  if (!state.premium){ toast("Reveal identitas adalah fitur Premium."); showView("premium"); return; }
+  if (state.revealed) return;
+  try {
+    var d = await api("/api/sessions/" + state.session.id_sesi + "/reveal", { method: "POST", body: {} });
+    if (d.status === "menunggu"){
+      addSys("Permintaan reveal dikirim. Menunggu lawan bicara menyetujui — identitas hanya terbuka kalau dua-duanya setuju.");
+      toast("Menunggu lawan bicara menyetujui reveal.");
+    } else if (d.status === "disetujui" && d.lawan){
+      state.revealed = true;
+      var box = $("revealBox");
+      box.innerHTML = "<b>🔓 Identitas terbuka (dua arah, atas persetujuan bersama)</b><br>Kamu: <b>" + esc(state.user.alias) + "</b> (" + esc(state.user.email) + ")<br>Lawan bicara: <b>" + esc(d.lawan.alias) + "</b> (" + esc(d.lawan.email) + ")";
+      box.classList.add("show");
+      addSys("Reveal identitas disetujui dua arah. Fitur ini hanya tersedia untuk pengguna Premium.");
+    }
+  } catch (e) {
+    toast("Gagal memproses reveal: " + e.message);
+  }
+});
+$("buyPremiumBtn").addEventListener("click", function(){
+  if (state.premium){ toast("Premium sudah aktif di akun ini."); return; }
+  if (state.menungguPremium){ toast("Pengajuanmu masih menunggu verifikasi admin."); return; }
+  $("payOverlay").classList.add("show");
+});
+$("cancelPayBtn").addEventListener("click", function(){
+  $("payOverlay").classList.remove("show");
+});
+document.querySelectorAll('input[name="paymethod"]').forEach(function(r){
+  r.addEventListener("change", function(){
+    var m = document.querySelector('input[name="paymethod"]:checked').value;
+    var note = $("payQrNote");
+    if (m === "QRIS") note.textContent = "Scan kode QR di atas pakai aplikasi pembayaran apa saja.";
+    else if (m === "Transfer Bank") note.textContent = "Transfer Rp15.000 ke rekening yang tertera, lalu tekan Saya Sudah Bayar.";
+    else note.textContent = "Bayar Rp15.000 lewat " + m + " ke DANA 0852 •••• 7094.";
+  });
+});
+/* ================= Premium & Swipe (nyata) ================= */
+$("buktiInput").addEventListener("change", function(){
+  var f = $("buktiInput").files[0];
+  if (!f) return;
+  if (f.size > 2000000){ toast("Foto bukti terlalu besar (maks 2 MB)."); $("buktiInput").value = ""; return; }
+  var r = new FileReader();
+  r.onload = function(){ var img = $("buktiPreview"); img.src = r.result; img.style.display = "block"; };
+  r.readAsDataURL(f);
+});
+$("confirmPayBtn").addEventListener("click", async function(){
+  var btn = $("confirmPayBtn"); btn.disabled = true;
+  try {
+    var bukti = $("buktiPreview").src && $("buktiPreview").style.display !== "none" ? $("buktiPreview").src : null;
+    if (!bukti){ toast("Upload dulu bukti pembayaranmu."); btn.disabled = false; return; }
+    await api("/api/premium/ajukan", { method: "POST", body: { bulan: 1, bukti: bukti } });
+    $("payOverlay").classList.remove("show");
+    state.menungguPremium = true;
+    $("premiumStatusTag").textContent = "Status: Menunggu Verifikasi";
+    $("premiumStatusTag").className = "tag amber";
+    $("buyPremiumBtn").textContent = "Menunggu Verifikasi";
+    toast("Pengajuan premium dikirim. Admin akan cek pembayaranmu dulu, premium aktif setelah disetujui.");
+  } catch (e) {
+    toast("Gagal mengirim pengajuan: " + e.message);
+  } finally { btn.disabled = false; }
+});
+async function renderSwipe(){
+  var card = $("swipeCard"), lock = $("swipeLock");
+  if (!card) return;
+  if (!state.user){ card.innerHTML = "<p>Masuk dulu untuk melihat swipe to match.</p>"; return; }
+  if (!state.premium){
+    lock.style.display = "block";
+    card.innerHTML = "<p style='font-size:16px;font-weight:700;margin:6px 0'>Swipe to Match</p><p style='color:var(--ink2)'>Fitur ini khusus Premium. Aktifkan Premium di atas untuk mencoba.</p>";
+    return;
+  }
+  lock.style.display = "none";
+  try {
+    var d = await api("/api/premium/swipe/saya");
+    state.swipeCards = d.kartu || [];
+    state.swipeIdx = 0;
+  } catch (e) {
+    card.innerHTML = "<p>Gagal memuat kartu swipe: " + esc(e.message) + "</p>";
+    return;
+  }
+  tampilKartuSwipe();
+}
+function tampilKartuSwipe(){
+  var card = $("swipeCard");
+  if (state.swipeIdx >= state.swipeCards.length){
+    card.innerHTML = "<p style='font-size:16px;font-weight:700;margin:6px 0'>Kartu profil habis</p><p style='color:var(--ink2)'>Belum ada pengguna lain yang bisa di-swipe saat ini. Coba lagi nanti setelah ada pengguna baru yang mendaftar.</p><button class='btn btn-ghost btn-sm' type='button' id='swipeReloadBtn'>Muat Ulang Kartu</button>";
+    var rb = $("swipeReloadBtn");
+    if (rb) rb.addEventListener("click", function(){ renderSwipe(); });
+    return;
+  }
+  var p = state.swipeCards[state.swipeIdx];
+  card.innerHTML =
+    "<div class='avatar'>" + esc((p.alias || "?").charAt(0)) + "</div>" +
+    "<b style='font-size:19px'>" + esc(p.alias) + "</b><br>" +
+    "<span class='tag' style='margin-top:8px'>Pengguna someOne</span>" +
+    "<p style='color:var(--ink2);max-width:36ch;margin:12px auto 0'>Kartu profil anonim — hanya nama panggilan, tanpa foto, sesuai prinsip anonimitas someOne.</p>" +
+    "<div class='swipe-actions'>" +
+      "<button class='btn btn-ghost' type='button' id='swipeNoBtn'>✕ Lewati</button>" +
+      "<button class='btn btn-primary' type='button' style='width:auto;margin-top:0' id='swipeYesBtn'>♥ Cocokkan</button>" +
+    "</div>" +
+    "<p class='hint'>Kartu " + (state.swipeIdx + 1) + " dari " + state.swipeCards.length + " · Match terjadi kalau dua-duanya swipe kanan.</p>";
+  $("swipeNoBtn").addEventListener("click", function(){ swipeAct(false); });
+  $("swipeYesBtn").addEventListener("click", function(){ swipeAct(true); });
+}
+async function swipeAct(like){
+  if (!state.premium){ toast("Aktifkan Premium dulu untuk memakai swipe to match."); return; }
+  var p = state.swipeCards[state.swipeIdx];
+  if (!p) return;
+  try {
+    var d = await api("/api/premium/swipe", { method: "POST", body: { id_penerima: p.id_pengguna, arah: like ? "kanan" : "kiri" } });
+    if (like && d.match) toast("Match! " + p.alias + " juga swipe kanan padamu.");
+    else if (like) toast("Swipe kanan tersimpan untuk " + p.alias + ".");
+  } catch (e) {
+    toast("Gagal menyimpan swipe: " + e.message);
+    return;
+  }
+  state.swipeIdx++;
+  tampilKartuSwipe();
+}
+
+/* ================= Moderator (nyata, hanya moderator/admin) ================= */
+async function renderModerator(){
+  if (!state.user) return;
+  var rl = $("reportList"), ml = $("modLogList");
+  var pq = $("premiumQueue");
+if (pq){
+  try {
+    var qp = await api("/api/premium/pengajuan");
+    var list = qp.pengajuan || [];
+    pq.innerHTML = "";
+    if (!list.length){ pq.innerHTML = "<div class='empty'>Belum ada pengajuan premium.</div>"; }
+    list.forEach(function(q){
+      var div = document.createElement("div");
+      div.className = "report-item";
+      div.innerHTML =
+        "<div class='row'><b>" + esc(q.alias) + "</b><span style='color:var(--muted);font-size:12.5px'>" + esc(q.email) + "</span><span class='tag amber'>menunggu</span></div>" +
+        (q.bukti ? "<img src='" + q.bukti + "' alt='Bukti pembayaran' style='max-width:100%;border-radius:10px;border:1px solid var(--line)'>" : "<p>Tidak ada foto bukti pembayaran.</p>") +
+        "<div class='acts'>" +
+          "<button class='btn btn-primary btn-sm' type='button' data-approve='" + q.id_langganan + "'>Setujui</button>" +
+          "<button class='btn btn-ghost btn-sm' type='button' data-reject='" + q.id_langganan + "'>Tolak</button>" +
+        "</div>";
+      pq.appendChild(div);
+    });
+    pq.querySelectorAll("button[data-approve]").forEach(function(b){
+      b.addEventListener("click", async function(){
+        await api("/api/premium/pengajuan/" + b.getAttribute("data-approve") + "/setujui", { method: "POST", body: {} });
+        toast("Pengajuan disetujui, premium aktif.");
+        renderModerator();
+      });
+    });
+    pq.querySelectorAll("button[data-reject]").forEach(function(b){
+      b.addEventListener("click", async function(){
+        await api("/api/premium/pengajuan/" + b.getAttribute("data-reject") + "/tolak", { method: "POST", body: {} });
+        toast("Pengajuan ditolak.");
+        renderModerator();
+      });
+    });
+  } catch (e) { pq.innerHTML = ""; }
+}
+  try {
+    var stat = await api("/api/moderator/statistik");
+    $("statReports").textContent = stat.laporan_baru;
+    $("statBlocked").textContent = stat.pesan_diblokir;
+    $("statUsersBlocked").textContent = stat.total_blokir;
+    $("statSessions").textContent = stat.total_sesi;
+    var d = await api("/api/moderator/laporan");
+    var laporan = d.laporan || [];
+    rl.innerHTML = "";
+    if (!laporan.length){ rl.innerHTML = "<div class='empty'>Belum ada laporan masuk.</div>"; }
+    laporan.forEach(function(r){
+      var div = document.createElement("div");
+      div.className = "report-item";
+      var statusTag = r.status === "selesai" ? "ok" : "amber";
+      div.innerHTML =
+        "<div class='row'><b>RPT-" + String(r.id_laporan).padStart(3, "0") + "</b>" +
+        "<span>Pelapor: <b>" + esc(r.alias_pelapor) + "</b></span>" +
+        "<span class='tag " + statusTag + "'>" + esc(r.status) + (r.putusan ? " · " + esc(r.putusan) : "") + "</span>" +
+        "<span style='margin-left:auto;color:var(--muted);font-size:12.5px'>" + esc(r.alasan) + "</span></div>" +
+        "<p><b>Isi pesan yang dilaporkan:</b> " + esc(r.isi_pesan || "—") + "</p>" +
+        "<p><b>Catatan pelapor:</b> " + esc(r.catatan || "—") + "</p>" +
+        (r.status === "selesai"
+          ? ""
+          : "<div class='acts'>" +
+            "<button class='btn btn-ghost btn-sm' type='button' data-act='peringatan' data-id='" + r.id_laporan + "'>Beri Peringatan</button>" +
+            "<button class='btn btn-danger btn-sm' type='button' data-act='blokir' data-id='" + r.id_laporan + "'>Blokir Pengguna Ini</button>" +
+            "<button class='btn btn-ghost btn-sm' type='button' data-act='tolak' data-id='" + r.id_laporan + "'>Tolak Laporan</button>" +
+            "</div>");
+      rl.appendChild(div);
+    });
+    rl.querySelectorAll("button[data-act]").forEach(function(b){
+      b.addEventListener("click", async function(){
+        var id = b.getAttribute("data-id"), putusan = b.getAttribute("data-act");
+        try {
+          await api("/api/moderator/laporan/" + id + "/putuskan", { method: "POST", body: { putusan: putusan } });
+          toast("Putusan '" + putusan + "' tersimpan untuk laporan RPT-" + String(id).padStart(3, "0") + ".");
+          renderModerator();
+        } catch (e) {
+          toast("Gagal menyimpan putusan: " + e.message);
+        }
+      });
+    });
+    ml.innerHTML = "";
+    var logDiv = document.createElement("div");
+    logDiv.className = "history-item";
+    logDiv.innerHTML = "<span>🛡️ Moderasi otomatis telah memblokir <b>" + stat.pesan_diblokir + " pesan</b> (nomor HP, email, atau ajakan kontak luar). Detail tiap pesan tercatat di database, tabel Pesan dengan status_moderasi = 'diblokir'.</span><span class='tag'>" + stat.total_sesi + " sesi</span>";
+    ml.appendChild(logDiv);
+  } catch (e) {
+    var pesan = (e.status === 403)
+      ? "Panel Moderator hanya untuk akun moderator/admin."
+      : "Gagal memuat panel moderator: " + e.message;
+    rl.innerHTML = "<div class='empty'>" + esc(pesan) + "</div>";
+    ml.innerHTML = "";
+  }
+}
+
+/* ================= Init ================= */
+$("greetText").textContent = greeting();
+if (window.location.protocol === "file:"){
+  toast("Buka aplikasi lewat server (http://localhost:3000) supaya tersambung ke backend. File HTML yang dibuka langsung tidak bisa memanggil API.");
+}
+(function init(){
+  var t = localStorage.getItem("someone_token");
+  var u = localStorage.getItem("someone_user");
+  if (t && u){
+    try { state.user = JSON.parse(u); } catch (e) { state.user = null; }
+    state.token = t;
+    $("helloAlias").textContent = state.user ? state.user.alias : "Teman";
+    $("greetText").textContent = greeting();
+    connectSocket();
+    refreshAll().then(function(){
+      loadTopics();
+      loadSessions();
+      showView("home");
+    }).catch(function(){
+      localStorage.removeItem("someone_token");
+      localStorage.removeItem("someone_user");
+      state.user = null; state.token = null;
+      showView("auth");
+    });
+  } else {
+    loadTopics();
+    renderTokens();
+    showView("auth");
+  }
+})();
+
+</script>
+</body>
+</html>
