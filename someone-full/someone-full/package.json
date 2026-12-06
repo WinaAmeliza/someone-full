@@ -1,0 +1,7 @@
+{
+  "name": "someone",
+  "private": true,
+  "scripts": {
+    "start": "node backend/src/server.js"
+  }
+}
