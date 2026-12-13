@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>someOne — Ruang Curhat &amp; Deep Talk Anonim</title>
+<title>SomeOne — Ruang Curhat &amp; Deep Talk Anonim</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -360,7 +360,7 @@ label.f input:focus{outline:2px solid var(--brand);outline-offset:1px;border-col
     </div>
 
     <div class="card" style="margin-top:16px">
-      <h2 style="font-size:18px">Cara Kerja someOne</h2>
+      <h2 style="font-size:18px">Cara Kerja SomeOne</h2>
       <div style="margin-top:6px">
         <div class="step-row"><span class="n">1</span><div><b>Pilih topik</b><p>Tentukan peran dan topik — relasi, karier, kesehatan mental, keluarga, perkuliahan, atau diri sendiri.</p></div></div>
         <div class="step-row"><span class="n">2</span><div><b>Matching anonim</b><p>Sistem mencarikan lawan bicara dengan topik yang sama. Keduanya hanya saling tahu nama panggilan.</p></div></div>
@@ -427,7 +427,7 @@ label.f input:focus{outline:2px solid var(--brand);outline-offset:1px;border-col
   <div class="pad">
     <div class="home-head">
       <h1 style="font-size:25px">Jelajahi</h1>
-      <p>Topik-topik yang bisa kamu bahas, dan bagaimana someOne menjaga ruang ini tetap aman.</p>
+      <p>Topik-topik yang bisa kamu bahas, dan bagaimana SomeOne menjaga ruang ini tetap aman.</p>
     </div>
     <h2 class="sec-title" style="margin-top:18px">Topik Deep Talk</h2>
     <div class="topics" id="exploreTopics"></div>
@@ -447,7 +447,7 @@ label.f input:focus{outline:2px solid var(--brand);outline-offset:1px;border-col
 <section class="screen" id="view-premium">
   <div class="pad">
     <div class="home-head">
-      <h1 style="font-size:25px">someOne Premium</h1>
+      <h1 style="font-size:25px">SomeOne Premium</h1>
       <p>Ruang bercerita lebih leluasa — tanpa batas token, dengan kendali identitas di tanganmu.</p>
     </div>
     <div style="margin-top:14px"><span class="tag" id="premiumStatusTag">Status: Gratis</span></div>
@@ -476,7 +476,7 @@ label.f input:focus{outline:2px solid var(--brand);outline-offset:1px;border-col
     </div>
 
     <h2 class="sec-title">Swipe to Match <span class="tag amber">Premium</span></h2>
-    <p style="color:var(--ink2);font-size:14.5px;margin:0">Pilih lawan bicara dari kartu profil anonim — hanya nama panggilan, topik, dan suasana hati. Tidak ada foto, sesuai prinsip anonimitas someOne.</p>
+    <p style="color:var(--ink2);font-size:14.5px;margin:0">Pilih lawan bicara dari kartu profil anonim — hanya nama panggilan, topik, dan suasana hati. Tidak ada foto, sesuai prinsip anonimitas SomeOne.</p>
     <div id="swipeArea" style="margin-top:14px">
       <div class="swipe-card" id="swipeCard"></div>
       <div class="lock-note" id="swipeLock">🔒 Fitur ini khusus Premium. Aktifkan Premium di atas untuk mencoba swipe to match.</div>
@@ -496,7 +496,7 @@ label.f input:focus{outline:2px solid var(--brand);outline-offset:1px;border-col
 
     <h2 class="sec-title">Akun</h2>
     <div class="menu-list">
-      <button class="menu-item" type="button" id="profPremiumBtn"><span>⭐ someOne Premium</span><span class="chev">›</span></button>
+      <button class="menu-item" type="button" id="profPremiumBtn"><span>⭐ SomeOne Premium</span><span class="chev">›</span></button>
       <button class="menu-item" type="button" id="profModeratorBtn"><span>🛡️ Panel Moderator</span><span class="chev">›</span></button>
       <button class="menu-item" type="button" id="logoutBtn"><span>🚪 Keluar</span><span class="chev">›</span></button>
     </div>
@@ -606,7 +606,7 @@ label.f input:focus{outline:2px solid var(--brand);outline-offset:1px;border-col
 <script>
 "use strict";
 /* =====================================================================
-   someOne — frontend TERPADU (tersambung ke backend asli)
+   SomeOne — frontend TERPADU (tersambung ke backend asli)
    ---------------------------------------------------------------------
    File ini adalah frontend nyata yang memanggil
    panggilan nyata ke backend:
@@ -1207,7 +1207,7 @@ function showTyping(){
 function showBlocked(alasan){
   state.blockedMessages++;
   var w = $("modWarn");
-  w.textContent = "⛔ Pesan diblokir oleh moderasi otomatis: terdeteksi " + alasan + ". Demi keamanan, jangan bagikan data pribadi atau kontak di luar someOne.";
+  w.textContent = "⛔ Pesan diblokir oleh moderasi otomatis: terdeteksi " + alasan + ". Demi keamanan, jangan bagikan data pribadi atau kontak di luar SomeOne.";
   w.classList.add("show");
   setTimeout(function(){ w.classList.remove("show"); }, 6000);
   addBlockedNote("Sebuah pesanmu diblokir moderasi (" + alasan + "). Kejadian ini tercatat di server.");
@@ -1420,7 +1420,7 @@ function tampilKartuSwipe(){
   card.innerHTML =
     "<div class='avatar'>" + esc((p.alias || "?").charAt(0)) + "</div>" +
     "<b style='font-size:19px'>" + esc(p.alias) + "</b><br>" +
-    "<span class='tag' style='margin-top:8px'>Pengguna someOne</span>" +
+    "<span class='tag' style='margin-top:8px'>Pengguna SomeOne</span>" +
     "<p style='color:var(--ink2);max-width:36ch;margin:12px auto 0'>Kartu profil anonim — hanya nama panggilan, tanpa foto, sesuai prinsip anonimitas someOne.</p>" +
     "<div class='swipe-actions'>" +
       "<button class='btn btn-ghost' type='button' id='swipeNoBtn'>✕ Lewati</button>" +
